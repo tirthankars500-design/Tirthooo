@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Ispita 💐</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(135deg, #ff9ecf, #ffcce6);
+  overflow: hidden;
+  text-align: center;
+  color: #4a0033;
+}
+
+/* Floating flowers */
+.flower {
+  position: fixed;
+  top: -10%;
+  font-size: 24px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+/* Password screen */
+.password-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255,255,255,0.3);
+  padding: 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 30px rgba(255,255,255,0.5);
+}
+
+input {
+  padding: 12px;
+  border-radius: 20px;
+  border: none;
+  width: 250px;
+  text-align: center;
+  font-size: 16px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4da6;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Main content */
+#mainContent {
+  display: none;
+  padding: 40px;
+}
+
+/* Glowing heading */
+.glow {
+  font-size: 42px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff, 0 0 20px #ff66b2; }
+  to { text-shadow: 0 0 20px #fff, 0 0 40px #ff1493; }
+}
+
+.bouquet {
+  font-size: 80px;
+  margin-bottom: 20px;
+}
+
+.note-button {
+  margin-top: 20px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.note {
+  display: none;
+  margin: 30px auto;
+  max-width: 750px;
+  background: rgba(255,255,255,0.85);
+  padding: 25px;
+  border-radius: 20px;
+  line-height: 1.6;
+  animation: fadeIn 2s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic Background Music -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<div id="passwordPage" class="password-box">
+  <h2>Enter Secret Code 💌</h2>
+  <input type="password" id="codeInput" placeholder="Enter your magical code">
+  <br>
+  <button onclick="checkCode()">Unlock 💖</button>
+</div>
+
+<div id="mainContent">
+  <div class="bouquet">💐</div>
+  <h1 class="glow">𝐇𝐚𝐩𝐩𝐲 𝐆𝐚𝐥𝐞𝐧𝐭𝐢𝐧𝐞’𝐬 𝐃𝐚𝐲, 𝐈𝐬𝐩𝐢𝐭𝐚 💐</h1>
+
+  <p class="note-button" onclick="openNote()">
+    💌 "A note for u from Tirtho, tap to read"
+  </p>
+
+  <div class="note" id="noteText">
+Happy Galentine’s Day, Ispita 💐 <br><br>
+
+Dear Ispita,<br><br>
+
+It still feels crazy how we became friends so suddenly, like it was unplanned but somehow meant to happen. And now it’s almost been two years of our friendship… two years of memories, laughter, random talks.<br><br>
+
+Ar asa kori tor oi "head shots" gulo mone ache 😝🤣<br><br>
+
+But jokes apart…<br>
+You truly mean a lot to me 💖<br><br>
+
+Thank you for staying. 💖<br>
+Thank you for standing beside me. 💝<br>
+Thank you for supporting me even on days when I wasn’t at my best, when I wasn’t perfect. That kind of loyalty is rare, and you have it so naturally. 🥹<br><br>
+
+You’re genuinely a gem 💎<br>
+Our vibe matches so effortlessly, and that’s something I’ll always appreciate.<br>
+Majhe majhe just tui ektu nirlojjo hoy jash 🤣<br>
+Koi naah itna toh chalta hai 😁🙃<br><br>
+
+No matter how busy life gets, I hope we never lose this connection.<br>
+You matter to me more than you probably realize.<br><br>
+
+Take care of yourself always,<br>
+and please… always stay in touch 🫂🤍<br><br>
+
+— from your Tirtho
+  </div>
+</div>
+
+<script>
+function checkCode() {
+  var code = document.getElementById("codeInput").value;
+  if(code === "inkypinkyponkyiamadonkey") {
+    document.getElementById("passwordPage").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+  } else {
+    alert("Wrong Code 💔");
+  }
+}
+
+function openNote() {
+  document.getElementById("noteText").style.display = "block";
+}
+
+/* Create floating flowers */
+setInterval(function() {
+  var flower = document.createElement("div");
+  flower.className = "flower";
+  flower.innerHTML = "🌸";
+  flower.style.left = Math.random() * 100 + "vw";
+  flower.style.animationDuration = (3 + Math.random() * 5) + "s";
+  document.body.appendChild(flower);
+
+  setTimeout(() => { flower.remove(); }, 8000);
+}, 500);
+</script>
+
+</body>
+</html>
